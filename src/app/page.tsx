@@ -5,32 +5,35 @@ import React, { useEffect } from "react";
 
 export default function Home() {
   useEffect(() => {
-    let carousel: any;
+  let carousel: any;
+  let cancelled = false;
 
-    const initializeCarousel = async () => {
-      const bootstrap = await import("bootstrap");
+  const initializeCarousel = async () => {
+    const bootstrap = await import("bootstrap");
 
-      const carouselElement = document.getElementById(
-        "carouselExampleIndicators"
-      );
+    if (cancelled) return;
 
-      if (carouselElement) {
-        carousel = bootstrap.Carousel.getOrCreateInstance(
-          carouselElement,
-          {
-            interval: 3000,
-            wrap: true,
-          }
-        );
-      }
-    };
+    const carouselElement = document.getElementById(
+      "carouselExampleIndicators"
+    );
 
-    initializeCarousel();
+    if (carouselElement) {
+      carousel = new bootstrap.Carousel(carouselElement, {
+        interval: 3000,
+        wrap: true,
+      });
 
-    return () => {
-      carousel?.dispose();
-    };
-  }, []);
+      carousel.cycle();
+    }
+  };
+
+  initializeCarousel();
+
+  return () => {
+    cancelled = true;
+    carousel?.dispose();
+  };
+}, []);
 
   return (
     <div className="container-fluid p-5">
@@ -39,7 +42,7 @@ export default function Home() {
       <div
         id="carouselExampleIndicators"
         className="carousel slide mb-5"
-        data-bs-ride="carousel"
+      
       >
         <div className="carousel-indicators">
           <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" className="active"></button>

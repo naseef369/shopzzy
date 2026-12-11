@@ -63,7 +63,7 @@ export default function ProductDetail() {
     )
   }
 
-  if (error || !product) {
+  if (error || !product) {                            
     return (
       <div className='container-fluid p-5'>
         <div className='alert alert-danger' role='alert'>
